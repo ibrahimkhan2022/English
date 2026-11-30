@@ -38,7 +38,7 @@ The core idea: when powerful outsiders gain control of land and its resources, t
 | p. 103 | "I think we've been more than kind. Helping them when they don't help themselves. What more do they want?" (the bartender) | 06 Perception |
 | p. 117 | Joe describes Indigenous protesters demanding that the white man "live up to his side of the bargain." | 05 Resistance |
 
-All narration, quotations, page numbers and theory notes live in `src/data/narrative.ts`, so they can be checked in one place.
+All on-screen text, quotations and page numbers live in `src/data/narrative.ts`, so they can be checked in one place.
 
 > The changing landscape is a symbolic interpretation of themes in the novel, not a literal historical reconstruction.
 
@@ -73,8 +73,7 @@ The `dist/` folder is a static site and can be hosted anywhere (GitHub Pages, Ne
 ## Controls and navigation
 
 - **Scroll** (mouse wheel, trackpad, arrow keys, Page Up/Down, Space): drives the camera, the landscape and the narration. Scroll backward to reverse the transformation.
-- **Right-edge stage markers (01–07)**: click to glide to a stage.
-- **Theory** markers: open short notes on postcolonial concepts (land dispossession, colonial control, economic exploitation, othering, Indigenous resistance). Press Esc to close.
+- **Right-edge dots**: click one to glide to that stage.
 - **Sound off / on** (top right): optional generated ambience (wind, forest, a darker tone later). It is muted by default and plays only after you click. There is no music and there are no audio files.
 - **Phase 05**: move the cursor across the gathering to bring words into focus. On touch screens they fade in and out by themselves.
 
@@ -90,7 +89,7 @@ Scroll steadily, pausing on each quotation. About 25 seconds per stage takes you
 - **Three.js**, **React Three Fiber** and **Drei** (performance monitor)
 - **GSAP + ScrollTrigger**: one scrubbed master timeline (0–100) drives the camera, landscape layers, colour grading and all text
 - **Lenis**: smooth scrolling, synced to ScrollTrigger (turned off for reduced motion)
-- **Lucide** icons, **Cormorant Garamond** and **Inter** (bundled with @fontsource)
+- **Newsreader** typeface (bundled with @fontsource)
 
 ### How it is built
 
@@ -106,7 +105,7 @@ src/
   animation/  sceneState.ts · scrollTimeline.ts · cameraPath.ts · sceneTransitions.ts
   components/ Experience · Terrain · Sky · Water · Vegetation · BerryField · SurveyLines
               FarmEnvironment · ProtestEnvironment · Atmosphere · Plinth
-              NarrativeOverlay · QuoteReveal · ProgressNavigation · TheoryModal
+              NarrativeOverlay · QuoteReveal · ProgressNavigation
               CursorWords · SoundToggle
   audio/      ambience.ts      (Web Audio, generated)
   data/       narrative.ts · palette.ts
@@ -117,7 +116,7 @@ src/
 ## Accessibility
 
 - All narration is semantic HTML (headings, blockquotes, figcaptions); every stage has a hidden scene description for screen readers.
-- Keyboard: every control is a real button with visible focus. Theory notes use a native dialog (focus is trapped and Esc closes it).
+- Keyboard: every control is a real button with visible focus.
 - Reduced motion: no smooth-scroll inertia, no text drift or blur, and less wind and grain.
 - Without WebGL, a short message asks the visitor to open the piece in a browser with 3D graphics turned on.
 - Sound is optional, and the piece is fully understandable without it.

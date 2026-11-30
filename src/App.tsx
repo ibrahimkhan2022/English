@@ -4,12 +4,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import NarrativeOverlay from './components/NarrativeOverlay'
 import ProgressNavigation from './components/ProgressNavigation'
-import TheoryModal from './components/TheoryModal'
 import SoundToggle from './components/SoundToggle'
 import CursorWords from './components/CursorWords'
 import { buildMasterTimeline } from './animation/scrollTimeline'
 import { ui } from './animation/sceneState'
-import { PHASES, STORY_LENGTH_VH, TITLE, TheoryId } from './data/narrative'
+import { PHASES, STORY_LENGTH_VH, TITLE } from './data/narrative'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -38,7 +37,6 @@ export default function App() {
   const appRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
-  const [theory, setTheory] = useState<TheoryId[] | null>(null)
   const [ready, setReady] = useState(false)
 
   // pointer for the cursor-driven words
@@ -134,35 +132,32 @@ export default function App() {
         </Suspense>
       </div>
       <div className="vignette" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
 
       <div className="blackout" data-anim="blackout" aria-hidden="true" />
       <div className="intro" data-anim="intro">
-        <p className="eyebrow intro__line">{ready ? TITLE.support : 'Preparing the landscape'}</p>
+        {ready && <p className="intro__line">{TITLE.support}</p>}
       </div>
       <div className="cue" data-anim="cue" aria-hidden="true">
         <div className="cue__inner">
-          <span>Scroll to explore</span>
-          <span className="cue__line" />
+          <span aria-hidden="true">&darr;</span>
         </div>
       </div>
 
       <header className="topbar">
-        <p className="topbar__brand">The Land Changed First</p>
+        <span />
         <div className="topbar__tools">
           <SoundToggle />
         </div>
       </header>
 
       <ProgressNavigation ref={navRef} />
-      <NarrativeOverlay onTheory={setTheory} />
+      <NarrativeOverlay />
       <CursorWords />
 
       <main>
         <div className="track" ref={trackRef} style={{ height: `${STORY_LENGTH_VH}vh` }} aria-hidden="true" />
       </main>
 
-      <TheoryModal ids={theory} onClose={() => setTheory(null)} />
     </div>
   )
 }
