@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import NarrativeOverlay from './components/NarrativeOverlay'
 import ProgressNavigation from './components/ProgressNavigation'
-import SoundToggle from './components/SoundToggle'
 import CursorWords from './components/CursorWords'
 import { buildMasterTimeline } from './animation/scrollTimeline'
 import { ui } from './animation/sceneState'
@@ -142,13 +141,6 @@ export default function App() {
           <span aria-hidden="true">&darr;</span>
         </div>
       </div>
-
-      <header className="topbar">
-        <span />
-        <div className="topbar__tools">
-          <SoundToggle />
-        </div>
-      </header>
 
       <ProgressNavigation ref={navRef} />
       <NarrativeOverlay />

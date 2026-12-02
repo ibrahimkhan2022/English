@@ -74,7 +74,6 @@ The `dist/` folder is a static site and can be hosted anywhere (GitHub Pages, Ne
 
 - **Scroll** (mouse wheel, trackpad, arrow keys, Page Up/Down, Space): drives the camera, the landscape and the narration. Scroll backward to reverse the transformation.
 - **Right-edge dots**: click one to glide to that stage.
-- **Sound off / on** (top right): optional generated ambience (wind, forest, a darker tone later). It is muted by default and plays only after you click. There is no music and there are no audio files.
 - **Phase 05**: move the cursor across the gathering to bring words into focus. On touch screens they fade in and out by themselves.
 
 ### Suggested 3-minute demo
@@ -106,8 +105,7 @@ src/
   components/ Experience · Terrain · Sky · Water · Vegetation · BerryField · SurveyLines
               FarmEnvironment · ProtestEnvironment · Atmosphere · Plinth
               NarrativeOverlay · QuoteReveal · ProgressNavigation
-              CursorWords · SoundToggle
-  audio/      ambience.ts      (Web Audio, generated)
+              CursorWords
   data/       narrative.ts · palette.ts
   world/      heightfield.ts · noise.ts · textures.ts · figures.ts · materials.ts
   styles/     globals.css
@@ -119,7 +117,6 @@ src/
 - Keyboard: every control is a real button with visible focus.
 - Reduced motion: no smooth-scroll inertia, no text drift or blur, and less wind and grain.
 - Without WebGL, a short message asks the visitor to open the piece in a browser with 3D graphics turned on.
-- Sound is optional, and the piece is fully understandable without it.
 
 ## Cultural care
 
